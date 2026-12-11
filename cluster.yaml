@@ -1,0 +1,21 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: studentapp-cluster
+  region: ap-south-1
+
+iam:
+  withOIDC: true
+
+managedNodeGroups:
+  - name: ng-workers-2
+    instanceType: m7i-flex.large
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 3
+    volumeSize: 20
+    iam:
+      withAddonPolicies:
+        ebs: true
+        albIngress: true

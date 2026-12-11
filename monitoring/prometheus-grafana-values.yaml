@@ -1,0 +1,29 @@
+cd ~/aws-eks-s3-student-registration-app
+mkdir -p monitoring
+
+cat << 'EOF' > monitoring/prometheus-grafana-values.yaml
+# Helm values for prometheus-community/kube-prometheus-stack
+# Install command:
+#   helm install monitoring prometheus-community/kube-prometheus-stack \
+#     --namespace monitoring --create-namespace \
+#     -f monitoring/prometheus-grafana-values.yaml
+
+grafana:
+  adminPassword: "ChangeMe@123"
+  service:
+    type: ClusterIP
+
+prometheus:
+  prometheusSpec:
+    # Allow Prometheus to discover ServiceMonitors across all namespaces (e.g., default)
+    serviceMonitorSelectorNilUsesHelmValues: false
+    retention: 7d
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+EOF

@@ -1,0 +1,17 @@
+{
+  "Comment": "Point www.chaitanyanaik.site to S3 static website",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "www.chaitanyanaik.site",
+        "Type": "A",
+        "AliasTarget": {
+          "HostedZoneId": "Z11RGJOFQNVJUP",
+          "DNSName": "s3-website.ap-south-1.amazonaws.com",
+          "EvaluateTargetHealth": false
+        }
+      }
+    }
+  ]
+}

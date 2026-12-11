@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studentapp-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: studentapp-backend
+  template:
+    metadata:
+      labels:
+        app: studentapp-backend
+    spec:
+      containers:
+        - name: backend
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/studentapp-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mariadb://mariadb:3306/student_db"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: "root"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "<DB_PASSWORD>"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: studentapp-backend
+spec:
+  type: LoadBalancer
+  selector:
+    app: studentapp-backend
+  ports:
+    - port: 8080
+      targetPort: 8080

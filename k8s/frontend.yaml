@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studentapp-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: studentapp-frontend
+  template:
+    metadata:
+      labels:
+        app: studentapp-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/studentapp-frontend:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: studentapp-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: studentapp-frontend
+  ports:
+    - port: 80
+      targetPort: 80
