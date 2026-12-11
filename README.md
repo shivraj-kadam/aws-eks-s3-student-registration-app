@@ -1,6 +1,3 @@
-cd ~/aws-eks-s3-student-registration-app
-
-cat << 'README_EOF' > README.md
 # 3-Tier Student Registration App on AWS (Hybrid EKS + S3 + Prometheus & Grafana)
 
 A production-style 3-tier cloud-native Student Registration web application (**React + Vite**, **Java Spring Boot**, **MariaDB 10.11**) deployed on **AWS (`ap-south-1` / Mumbai)** using a cost-optimized **Hybrid Cloud Architecture** with full **Prometheus & Grafana** observability.
